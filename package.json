@@ -1,4 +1,25 @@
 {
   "name": "aliasforge",
-  "packageManager": "yarn@4.9.2"
+  "version": "1.0.0",
+  "description": "Generate readable random usernames from adjective, noun, and number patterns.",
+  "type": "module",
+  "scripts": {
+    "build": "tsup"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.55.0",
+    "oxlint": "^1.70.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  },
+  "keywords": [
+    "username",
+    "username-generator",
+    "random-username",
+    "handle",
+    "alias",
+    "generator",
+    "typescript"
+  ],
+  "license": "MIT"
 }
