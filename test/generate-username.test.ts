@@ -4,7 +4,7 @@ import { generateUsername } from "../src";
 
 describe("generateUsername", () => {
   it("generates a username with the default options", () => {
-    expect(generateUsername({})).toMatch(/^[A-Z][a-z]+[A-Z][a-z]+\d{2}$/);
+    expect(generateUsername()).toMatch(/^[A-Z][a-z]+[A-Z][a-z]+\d{2}$/);
   });
 
   it.each([
@@ -86,4 +86,41 @@ describe("generateUsername", () => {
       }),
     ).toBe(expected);
   });
+
+  it("does not include a trailing separator when digits is 0", () => {
+    expect(
+      generateUsername({
+        adjectives: ["calm"],
+        nouns: ["lake"],
+        separator: "dash",
+        casing: "pascal",
+        digits: 0,
+        random: () => 0,
+      }),
+    ).toBe("Calm-Lake");
+  });
+
+  it.each([-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])("throws when digits is %s", (digits) => {
+    expect(() =>
+      generateUsername({
+        adjectives: ["calm"],
+        nouns: ["lake"],
+        digits,
+        random: () => 0,
+      }),
+    ).toThrow("Digits must be a non-negative integer.");
+  });
+
+  it.each([-0.1, 1.1, Number.NaN, Number.POSITIVE_INFINITY])(
+    "throws when random returns %s",
+    (randomValue) => {
+      expect(() =>
+        generateUsername({
+          adjectives: ["calm"],
+          nouns: ["lake"],
+          random: () => randomValue,
+        }),
+      ).toThrow("Random function must return a number from 0 to 1.");
+    },
+  );
 });

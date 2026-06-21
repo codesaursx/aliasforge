@@ -4,7 +4,7 @@ import type { GenerateUsernameOptions } from "./types";
 import { formatUsernameParts } from "./utils/formatting";
 import { pickRandom, pickRandomStringNumber } from "./utils/random";
 
-export const generateUsername = (options: GenerateUsernameOptions): string => {
+export const generateUsername = (options: GenerateUsernameOptions = {}): string => {
   const {
     separator = "none",
     casing = "pascal",
@@ -17,6 +17,7 @@ export const generateUsername = (options: GenerateUsernameOptions): string => {
   const adjective = pickRandom(adjectives, random);
   const noun = pickRandom(nouns, random);
   const number = pickRandomStringNumber(digits, random);
+  const parts = number.length > 0 ? [adjective, noun, number] : [adjective, noun];
 
-  return formatUsernameParts([adjective, noun, number], { separator, casing });
+  return formatUsernameParts(parts, { separator, casing });
 };

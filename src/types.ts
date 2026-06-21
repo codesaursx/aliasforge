@@ -7,12 +7,12 @@ export type GenerateUsernameOptions = {
   separator?: UsernameSeparator;
   /** Casing style applied to the generated username. */
   casing?: UsernameCasing;
-  /** Number of random digits appended to the username. */
+  /** Number of random digits appended to the username. Must be a non-negative integer. */
   digits?: number;
   /** Adjective word list used when generating the username. */
-  adjectives?: string[];
+  adjectives?: readonly string[];
   /** Noun word list used when generating the username. */
-  nouns?: string[];
-  /** Random number generator used for deterministic username generation. */
+  nouns?: readonly string[];
+  /** Random number generator used for deterministic username generation. Must return a number from 0 to 1. */
   random?: () => number;
 };

@@ -18,6 +18,15 @@ describe("pickRandom", () => {
   it("throws when the list is empty", () => {
     expect(() => pickRandom([], () => 0)).toThrow("Cannot pick a random item from an empty list.");
   });
+
+  it.each([-0.1, 1.1, Number.NaN, Number.POSITIVE_INFINITY])(
+    "throws when random returns %s",
+    (randomValue) => {
+      expect(() => pickRandom(["alpha"], () => randomValue)).toThrow(
+        "Random function must return a number from 0 to 1.",
+      );
+    },
+  );
 });
 
 describe("pickRandomStringNumber", () => {
@@ -36,4 +45,19 @@ describe("pickRandomStringNumber", () => {
   it("safely handles a random value of 1", () => {
     expect(pickRandomStringNumber(2, () => 1)).toBe("99");
   });
+
+  it.each([-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])("throws when digits is %s", (digits) => {
+    expect(() => pickRandomStringNumber(digits, () => 0)).toThrow(
+      "Digits must be a non-negative integer.",
+    );
+  });
+
+  it.each([-0.1, 1.1, Number.NaN, Number.POSITIVE_INFINITY])(
+    "throws when random returns %s",
+    (randomValue) => {
+      expect(() => pickRandomStringNumber(2, () => randomValue)).toThrow(
+        "Random function must return a number from 0 to 1.",
+      );
+    },
+  );
 });
