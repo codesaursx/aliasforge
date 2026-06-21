@@ -26,7 +26,10 @@
     "lint:fix": "oxlint --check",
     "format": "oxfmt",
     "format:fix": "oxfmt --fix",
-    "pre:release": "yarn lint && yarn format && yarn test && yarn build"
+    "pre:release": "yarn lint && yarn format && yarn test && yarn build",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "release": "changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
@@ -60,5 +63,9 @@
     "typescript",
     "javascript"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/angelmtztrc/aliasforge"
+  },
   "license": "MIT"
 }
