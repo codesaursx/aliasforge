@@ -2,6 +2,14 @@
   "name": "aliasforge",
   "version": "1.0.0",
   "description": "Generate readable random usernames from adjective, noun, and number patterns.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/angelmtztrc/aliasforge.git"
+  },
+  "homepage": "https://github.com/angelmtztrc/aliasforge#readme",
+  "bugs": {
+    "url": "https://github.com/angelmtztrc/aliasforge/issues"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -27,7 +35,7 @@
     "format": "oxfmt",
     "format:fix": "oxfmt --fix",
     "pre:release": "yarn lint && yarn format && yarn test && yarn build",
-    "changeset": "changeset",
+    "changeset:init": "changeset",
     "changeset:version": "changeset version",
     "release": "changeset publish"
   },
@@ -63,9 +71,5 @@
     "typescript",
     "javascript"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/angelmtztrc/aliasforge"
-  },
   "license": "MIT"
 }
