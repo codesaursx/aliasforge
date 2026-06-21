@@ -1,6 +1,6 @@
 {
   "name": "aliasforge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Generate readable random usernames from adjective, noun, and number patterns.",
   "type": "module",
   "main": "./dist/index.cjs",
