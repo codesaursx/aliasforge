@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "tsup",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --check",
+    "format": "oxfmt",
+    "format:fix": "oxfmt --fix"
   },
   "devDependencies": {
     "oxfmt": "^0.55.0",
