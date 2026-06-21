@@ -1,6 +1,6 @@
 {
   "name": "aliasforge",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Generate readable random usernames from adjective, noun, and number patterns.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -25,9 +25,11 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --check",
     "format": "oxfmt",
-    "format:fix": "oxfmt --fix"
+    "format:fix": "oxfmt --fix",
+    "pre:release": "yarn lint && yarn format && yarn test && yarn build"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.0",
     "oxfmt": "^0.55.0",
     "oxlint": "^1.70.0",
     "tsup": "^8.5.1",
