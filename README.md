@@ -8,13 +8,9 @@ Generate readable random usernames from adjective, noun, and number patterns.
 
 ```sh
 npm install aliasforge
-```
 
-```sh
 yarn add aliasforge
-```
 
-```sh
 pnpm add aliasforge
 ```
 
