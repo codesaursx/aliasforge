@@ -1,4 +1,4 @@
-# @codesaursx/aliasforge
+# aliasforge
 
 Generate readable random usernames from adjective, noun, and number patterns.
 

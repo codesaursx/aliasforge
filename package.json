@@ -56,7 +56,7 @@
     "random",
     "generator",
     "typescript",
-    "javascript",
+    "javascript"
   ],
   "license": "MIT"
 }
