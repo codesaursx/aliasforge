@@ -4,13 +4,15 @@
   "description": "Generate readable random usernames from adjective, noun, and number patterns.",
   "type": "module",
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "test": "vitest run"
   },
   "devDependencies": {
     "oxfmt": "^0.55.0",
     "oxlint": "^1.70.0",
     "tsup": "^8.5.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
   },
   "keywords": [
     "username",
